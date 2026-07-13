@@ -122,31 +122,29 @@ def register_student():
 def attendance():
     st.title("📸 Start Attendance")
     service = get_attendance_service()
-    start = st.checkbox("Start Camera")
-    frame_box = st.empty()
-    status_box = st.empty()
+    photo = st.camera_input("Capture Face")
     if "last_marked" not in st.session_state:
-            st.session_state.last_marked = ""
-    if start:
-        cap = cv2.VideoCapture(0)
-        while start:
-            ret, frame = cap.read()
-            if not ret:
-                break
-            results = service.process_frame(frame)
-            output = service.draw_results(frame, results)
-            frame_box.image(
-                bgr_to_rgb(output),
-                channels="RGB"
-            )
-            for result in results:
-                if result.attendance_marked:
-                    if st.session_state.last_marked != result.label:
-                        st.session_state.last_marked = result.label
-                        status_box.success(
-                            f"✅ {result.label.title()} is marked Present"
-                        )
-        cap.release()
+        st.session_state.last_marked = ""
+    if photo is not None:
+        frame = read_image_from_bytes(
+            photo.getvalue()
+        )
+        results = service.process_frame(frame)
+        output = service.draw_results(
+            frame,
+            results
+        )
+        st.image(
+            bgr_to_rgb(output),
+            channels="RGB"
+        )
+        for result in results:
+            if result.attendance_marked:
+                if st.session_state.last_marked != result.label:
+                    st.session_state.last_marked = result.label
+                    st.success(
+                        f"✅ {result.label.title()} is marked Present"
+                    )
 def students():
     st.title("👥 Students")
     db = get_database()
