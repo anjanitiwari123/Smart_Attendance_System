@@ -1,9 +1,7 @@
-
-opencv-python==4.10.0.84
-numpy==1.26.4
-pandas==2.2.2
-ultralytics==8.2.103
-onnxruntime==1.19.2
-streamlit==1.38.0
-Pillow==10.4.0
-python-dateutil==2.9.0.post0
+streamlit
+opencv-python-headless
+numpy
+pandas
+ultralytics
+onnxruntime
+Pillow

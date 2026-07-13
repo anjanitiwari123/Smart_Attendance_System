@@ -3,5 +3,4 @@ __pycache__/
 .DS_Store
 tempCodeRunnerFile.py
 .venv/
-models/arcface_w600k_r50.onnx
 database/attendance.db
